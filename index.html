@@ -216,6 +216,7 @@ main{flex:1;position:relative;overflow:hidden}
 .bdKind{font-weight:900;font-size:clamp(16px,3vh,36px);color:#fff;background:#ff5c9a;border-radius:999px;padding:.1em .8em;box-shadow:0 0 16px #ff5c9a88}
 .bdCtl{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .bdCtl button{font-weight:800;font-size:13px;padding:6px 10px;border-radius:12px;border:2px solid #ffffff30;background:#ffffff12;color:var(--ink)}
+.pinBox{display:inline-flex;gap:4px}.pinBox input{width:7em;font:inherit;font-size:13px;padding:5px 8px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:#2a1840}.pinBox button{font-size:13px;padding:6px 10px;border-radius:12px;background:#ffffff20;color:var(--ink);border:2px solid #ffffff30}
 .bdCtl button.on{background:var(--gold);color:#3a1600;border-color:var(--gold)}
 .bdMain{flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(10px,2vw,32px);min-height:0}
 @media (max-aspect-ratio:1/1){.bdMain{grid-template-columns:1fr;grid-template-rows:auto 1fr}#bdFoot{display:block;text-overflow:ellipsis}#bdFoot>*{margin-right:.3em}.bdCtl{margin-left:0}}
@@ -318,6 +319,8 @@ if(!window.FIREBASE_CONFIG)window.FIREBASE_CONFIG = {
   messagingSenderId: "929773047902",
   appId: "1:929773047902:web:951af65e102b974a3ca4cf"
 };
+/* 清除排行榜的管理密碼 */
+window.ADMIN_PIN = '1225';
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
@@ -1706,8 +1709,14 @@ function initBoard(){
   function restart(){clearInterval(rotT);if(auto)rotT=setInterval(()=>{if(cur!=='board')return;kind=ORDER[(ORDER.indexOf(kind)+1)%ORDER.length];render()},12000)}
   $('#bdAuto').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);restart()};
   $('#bdFull').onclick=()=>{const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}};
-  let armed=0;$('#bdClear').onclick=async e=>{const b=e.target;if(Date.now()-armed>4000){armed=Date.now();b.textContent='再按一次確定清除';setTimeout(()=>{b.textContent='清除排行榜'},4000);return}
-    armed=0;b.textContent='清除中…';const db=await getDb();if(db){try{await db.clear()}catch(err){}}b.textContent='清除排行榜'};
+  /* 清除排行榜：同一個網址都看得到按鈕，但要輸入管理密碼才會清 */
+  const clr=$('#bdClear');
+  clr.onclick=()=>{if(clr.dataset.ask)return;clr.dataset.ask=1;const box=el('span','pinBox'),inp=document.createElement('input'),ok=el('button',null,'確定'),no=el('button',null,'取消');
+    inp.type='password';inp.inputMode='numeric';inp.placeholder='管理密碼';inp.maxLength=12;box.append(inp,ok,no);clr.after(box);clr.hidden=true;inp.focus();
+    const close=()=>{box.remove();clr.hidden=false;delete clr.dataset.ask};no.onclick=close;
+    const go=async()=>{if(inp.value!==String(window.ADMIN_PIN||'1225')){inp.value='';inp.placeholder='密碼錯誤';return}
+      ok.textContent='清除中…';const db=await getDb();if(db){try{await db.clear()}catch(err){}}close()};
+    ok.onclick=go;inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()}};
   /* 現場各台平板 */
   const liveEl=$('#bdLive');let booths=[];
   function renderLive(){liveEl.replaceChildren();const now=Date.now();
