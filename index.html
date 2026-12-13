@@ -29,7 +29,9 @@ header h1 b{color:var(--gold)}
 .lights i:nth-child(2n){background:#ff6b8a;animation-delay:.6s}
 @keyframes blink{to{opacity:.25}}
 main{flex:1;position:relative;overflow:hidden}
-@media (max-width:480px){header h1{display:none}.tabs{margin-left:0;width:100%;justify-content:space-between}.tabs button{padding-left:10px;padding-right:10px}}
+@media (max-width:480px){header h1{display:none}.tabs{margin-left:0;width:100%;justify-content:space-between;gap:4px}.tabs button{padding-left:8px;padding-right:8px;font-size:14px}}
+.tabs .thome{background:#1f7a46;color:#fff}.tabs .thome[aria-selected=true]{background:#2fae64;color:#fff}
+header h1{cursor:pointer}
 .tabs .tboard{background:linear-gradient(#ffe27a,#f0a818);color:#3a1600}
 .tabs .tboard[aria-selected=true]{box-shadow:0 0 0 3px #fff inset}
 /* 姓名輸入 */
@@ -42,6 +44,15 @@ main{flex:1;position:relative;overflow:hidden}
 #nameGo{background:var(--red);color:#fff}#nameCancel{background:#ffffff14;color:var(--ink)}
 #nameSame{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:2px dashed var(--gold);background:#ffc83d22;color:var(--gold);font-weight:900;font-size:16px}
 #nameSame[hidden]{display:none}
+.pinRow{display:block;margin-top:12px;font-size:14px;color:var(--mute);font-weight:700}.pinRow[hidden]{display:none}
+.pinRow input{display:block;width:100%;margin-top:4px;font-size:20px;font-weight:900;text-align:center;padding:8px;border-radius:12px;border:2px dashed var(--gold);background:#fff8e6;color:#3d2558;letter-spacing:.2em}
+#endDlg{position:fixed;inset:0;z-index:48;background:#0a0410d9;display:none;align-items:center;justify-content:center;padding:16px}#endDlg.on{display:flex}
+#endDlg .card{width:min(380px,100%);background:linear-gradient(#1f6a3e,#0f3324);border:4px solid var(--gold);border-radius:24px;padding:20px 18px;text-align:center;box-shadow:0 10px 40px #000a}
+#endDlg h3{margin:0;font-size:30px;color:#ffd25a;text-shadow:0 3px 0 #8e1424}#endDlg .endWho{margin:.4em 0 0;color:#fff;font-size:18px;font-weight:800}
+.endScore{font:900 46px Orbitron,"Noto Sans TC",sans-serif;color:#fff;margin:.1em 0}.endTier{display:inline-block;background:#ffd25a;color:#5a1a10;font-weight:900;border-radius:999px;padding:.2em 1em;font-size:20px}
+#endDlg .endPay{margin:14px 0 0;color:#ffe9c4;font-size:16px;line-height:1.6}.endPay[hidden]{display:none}.endPay b{color:#ffd25a}
+#endDlg .row2{display:flex;gap:8px;margin-top:14px}#endDlg .row2 button{flex:1;padding:12px;font-size:17px;font-weight:900;border-radius:16px}
+#endHome{background:#ffffff18;color:#fff}#endAgain{background:#c81e34;color:#fff}
 .boothRow{display:block;margin-top:10px;font-size:14px;color:var(--mute)}.boothRow select{font:inherit;font-weight:900;padding:4px 8px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:#3d2558}
 #playerToast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-10px);z-index:49;background:#1b3a1fee;border:2px solid #7cff8a;color:#fff;font-weight:900;border-radius:20px;padding:8px 16px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #playerToast.on{opacity:1;transform:translateX(-50%)}
@@ -51,6 +62,7 @@ main{flex:1;position:relative;overflow:hidden}
 <header>
   <h1>園遊會<b>遊戲機</b></h1>
   <nav class="tabs" role="tablist">
+    <button role="tab" id="t-home" aria-selected="false" data-g="home" class="thome">首頁</button>
     <button role="tab" id="t-claw" aria-selected="true" data-g="claw">夾娃娃機</button>
     <button role="tab" id="t-marble" aria-selected="false" data-g="marble">打彈珠</button>
     <button role="tab" id="t-pusher" aria-selected="false" data-g="pusher">推幣機</button>
@@ -59,6 +71,54 @@ main{flex:1;position:relative;overflow:hidden}
   <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </header>
 <main>
+<section class="game" id="home">
+<style>
+#home{background:radial-gradient(ellipse at 50% 0%,#1d5a3a 0%,#0f3324 45%,#081d16 100%);overflow:hidden}
+#home .hw{position:relative;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,2.4vh,28px) 14px clamp(10px,2vh,20px);gap:clamp(8px,1.8vh,20px)}
+#home .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#home .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:hsnow linear infinite}
+@keyframes hsnow{to{transform:translate3d(30px,110vh,0)}}
+#home .garland{position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none}
+.htitle{position:relative;text-align:center;margin-top:auto;padding-top:18px}
+.htitle h2{margin:0;font-size:clamp(32px,min(9vw,6.4vh),64px);font-weight:900;line-height:1.1;color:#fff;text-shadow:0 4px 0 #8e1424,0 0 24px #ffd25a88;letter-spacing:.06em}
+.htitle h2 b{color:#ffd25a}
+.htitle p{margin:.3em 0 0;color:#ffe9c4;font-weight:800;font-size:clamp(14px,min(4vw,2.4vh),22px)}
+.hcards{position:relative;display:flex;flex-direction:column;gap:30px;width:min(460px,100%);padding-top:12px}
+.hcard{position:relative;display:grid;grid-template-columns:clamp(72px,22vw,104px) 1fr 40px;align-items:center;gap:12px;text-align:left;border-radius:24px;padding:34px 14px 14px;background:linear-gradient(#c81e34,#8e1424);border:4px solid #ffd25a;box-shadow:0 10px 24px #0008;color:#fff;cursor:pointer;transition:transform .18s;width:100%}
+.hcard:hover,.hcard:focus-visible{transform:translateY(-4px)}
+.hcard:active{transform:scale(.97)}
+.hcard::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:26px;border-radius:24px 24px 0 0;background:#fff;
+  -webkit-mask:radial-gradient(circle at 16px 24px,#000 12px,transparent 13px) -4px 0/32px 40px repeat-x,linear-gradient(#000 0 12px,transparent 12px);mask:radial-gradient(circle at 16px 24px,#000 12px,transparent 13px) -4px 0/32px 40px repeat-x,linear-gradient(#000 0 12px,transparent 12px)}
+.hcard::after{content:"›";display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#ffd25a;color:#5a1a10;font-size:30px;font-weight:900;line-height:1;box-shadow:0 3px 0 #b8860b}
+.hcard.g2{background:linear-gradient(#1f8a50,#0f5a32)}.hcard.g3{background:linear-gradient(#2a5fb8,#173a7a)}
+.hcard .ic{width:100%;height:auto;aspect-ratio:1}
+.hcard h3{margin:0;font-size:clamp(22px,6.6vw,34px);font-weight:900;line-height:1.15;text-shadow:0 3px 0 #0005}
+.hcard p{margin:.25em 0 0;font-size:clamp(13px,3.6vw,17px);color:#ffeedd;font-weight:700;line-height:1.45}
+.hcard .go{display:none}
+.hcard .bow{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:58px;height:36px}
+.hboard{position:relative;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hboard button{font-weight:900;font-size:clamp(15px,min(4.4vw,2.4vh),22px);padding:.55em 1.4em;border-radius:999px;background:#ffd25a;color:#5a1a10;border:3px solid #fff;box-shadow:0 6px 0 #b8860b}
+.hfoot{position:relative;margin-bottom:auto;color:#cfe8d6;font-size:13px;font-weight:700;opacity:.85}
+</style>
+<div class="hw">
+  <div class="snow" id="hSnow"></div>
+  <svg class="garland" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4 Q125,34 250,6 T500,6 T750,6 T1000,4" fill="none" stroke="#1f7a46" stroke-width="7"/><g id="hBulbs"></g></svg>
+  <div class="htitle"><h2>聖誕<b>園遊會</b></h2><p>選一台遊戲機，開始玩！</p></div>
+  <div class="hcards">
+    <button class="hcard g1" data-go="claw"><svg class="bow" viewBox="0 0 64 40"><path d="M32 20 C10 0 0 10 4 22 C8 34 24 26 32 20 C40 26 56 34 60 22 C64 10 54 0 32 20Z" fill="#ffd25a" stroke="#b8860b" stroke-width="2"/><circle cx="32" cy="20" r="6" fill="#ffb000"/></svg>
+      <svg class="ic" viewBox="0 0 120 120"><rect x="14" y="10" width="92" height="100" rx="14" fill="#fff3e6"/><rect x="22" y="22" width="76" height="62" rx="8" fill="#bfe6ff"/><line x1="60" y1="22" x2="60" y2="46" stroke="#555" stroke-width="3"/><rect x="52" y="44" width="16" height="9" rx="3" fill="#d8343c"/><path d="M54 53 L46 66 M66 53 L74 66 M60 53 L60 68" stroke="#888" stroke-width="3.5" stroke-linecap="round"/><circle cx="42" cy="76" r="9" fill="#c58a52"/><circle cx="62" cy="78" r="8" fill="#fff"/><circle cx="80" cy="76" r="9" fill="#d8343c"/><rect x="30" y="92" width="22" height="10" rx="3" fill="#2b2b2b"/><circle cx="84" cy="97" r="6" fill="#ffd25a"/></svg>
+      <div><h3>夾娃娃機</h3><p>移動爪子、按下爪，<br>把聖誕娃娃夾回家！</p><span class="go">開始玩</span></div></button>
+    <button class="hcard g2" data-go="marble"><svg class="bow" viewBox="0 0 64 40"><path d="M32 20 C10 0 0 10 4 22 C8 34 24 26 32 20 C40 26 56 34 60 22 C64 10 54 0 32 20Z" fill="#ffd25a" stroke="#b8860b" stroke-width="2"/><circle cx="32" cy="20" r="6" fill="#ffb000"/></svg>
+      <svg class="ic" viewBox="0 0 120 120"><path d="M16 110 V46 A44 36 0 0 1 104 46 V110Z" fill="#fff3e6"/><path d="M24 104 V48 A36 29 0 0 1 96 48 V104Z" fill="#cdb6ff"/><g fill="#ffd25a"><circle cx="40" cy="56" r="2.6"/><circle cx="60" cy="50" r="2.6"/><circle cx="80" cy="56" r="2.6"/><circle cx="34" cy="70" r="2.6"/><circle cx="50" cy="66" r="2.6"/><circle cx="70" cy="66" r="2.6"/><circle cx="86" cy="70" r="2.6"/><circle cx="44" cy="82" r="2.6"/><circle cx="60" cy="78" r="2.6"/><circle cx="76" cy="82" r="2.6"/></g><circle cx="60" cy="40" r="7" fill="#ff7fb0"/><circle cx="52" cy="72" r="5" fill="#e8eef5" stroke="#8aa" stroke-width="1"/><circle cx="74" cy="90" r="5" fill="#ff5c5c"/><g fill="#fff"><rect x="36" y="92" width="3" height="12"/><rect x="48" y="92" width="3" height="12"/><rect x="60" y="92" width="3" height="12"/><rect x="72" y="92" width="3" height="12"/><rect x="84" y="92" width="3" height="12"/></g></svg>
+      <div><h3>打彈珠</h3><p>往下拉住連發，<br>打亮魔法物件拿高分！</p><span class="go">開始玩</span></div></button>
+    <button class="hcard g3" data-go="pusher"><svg class="bow" viewBox="0 0 64 40"><path d="M32 20 C10 0 0 10 4 22 C8 34 24 26 32 20 C40 26 56 34 60 22 C64 10 54 0 32 20Z" fill="#ffd25a" stroke="#b8860b" stroke-width="2"/><circle cx="32" cy="20" r="6" fill="#ffb000"/></svg>
+      <svg class="ic" viewBox="0 0 120 120"><rect x="12" y="12" width="96" height="96" rx="14" fill="#fff3e6"/><rect x="20" y="40" width="80" height="44" rx="6" fill="#9a7ae0"/><rect x="20" y="40" width="80" height="12" fill="#ff8fb8"/><ellipse cx="32" cy="64" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="50" cy="70" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="68" cy="62" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="86" cy="70" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="40" cy="78" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="60" cy="80" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="80" cy="82" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><rect x="54" y="18" width="12" height="18" rx="3" fill="#bfe6ff"/><ellipse cx="60" cy="96" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/></svg>
+      <div><h3>推幣機</h3><p>投下金幣、推下平台，<br>3 分鐘挑戰高分！</p><span class="go">開始玩</span></div></button>
+  </div>
+  <div class="hboard"><button data-go="board">看排行榜</button></div>
+  <div class="hfoot">玩之前會請你輸入姓名，分數會記到排行榜</div>
+</div>
+</section>
 <style>
 .hud{position:absolute;top:8px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:3;background:#2a1840cc;border-radius:16px;padding:4px 16px 5px;max-width:calc(100% - 20px)}
 .hud .big{font-size:24px;white-space:nowrap;font-weight:900;text-shadow:0 2px 0 #0006;line-height:1.15}
@@ -269,10 +329,18 @@ main{flex:1;position:relative;overflow:hidden}
 <div id="nameDlg" role="dialog" aria-modal="true" aria-labelledby="nameH"><div class="card">
   <h3 id="nameH">輸入玩家姓名</h3><p>分數會累積到排行榜，可以加班級，例如「三甲 王小明」</p>
   <input id="nameIn" maxlength="12" autocomplete="off" placeholder="姓名">
+  <label id="pinRow" class="pinRow">付費後由櫃台輸入 <input id="staffPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="工作人員密碼"></label>
   <button id="nameSame" hidden></button>
   <div class="row2"><button id="nameCancel">取消</button><button id="nameGo">開始玩</button></div>
 </div></div>
 <div id="playerToast"></div>
+<div id="endDlg" role="dialog" aria-modal="true" aria-labelledby="endH"><div class="card">
+  <h3 id="endH">時間到！</h3>
+  <p class="endWho"><b id="endName"></b>　<span id="endGame"></span></p>
+  <div class="endScore" id="endScore"></div><div class="endTier" id="endTier"></div>
+  <p class="endPay" id="endPay">想再玩一局，請到<b>櫃台付費</b>，<br>由工作人員輸入密碼開始。</p>
+  <div class="row2"><button id="endHome">回首頁</button><button id="endAgain">再玩一局</button></div>
+</div></div>
 <style>
 .dlg{position:fixed;inset:0;background:#000a;z-index:20;display:none;place-items:center;padding:16px}
 .dlg.on{display:grid}
@@ -321,6 +389,8 @@ if(!window.FIREBASE_CONFIG)window.FIREBASE_CONFIG = {
 };
 /* 清除排行榜的管理密碼 */
 window.ADMIN_PIN = '1225';
+/* 每一局開始前，櫃台工作人員要輸入的密碼（收費確認）。不需要就改成 '' */
+window.STAFF_PIN = '8888';
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
@@ -1640,15 +1710,19 @@ const Player=(()=>{
   const okFor={},dlg=$('#nameDlg'),inp=$('#nameIn'),same=$('#nameSame'),toastEl=$('#playerToast');let pend=null;
   const clean=v=>v.replace(/\s+/g,' ').trim().slice(0,12);
   function toast(t,ms=2600){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('on'),ms)}
-  function open(g,cb){pend={g,cb};$('#nameH').textContent=GNAME[g]+'：誰要玩？';inp.value='';
+  const pinIn=$('#staffPin'),needPin=()=>!!String(window.STAFF_PIN||'').trim();let lastStart=null;
+  function open(g,cb){pend={g,cb};lastStart={g,cb};$('#nameH').textContent=GNAME[g]+'：誰要玩？';inp.value='';pinIn.value='';pinIn.placeholder='工作人員密碼';$('#pinRow').hidden=!needPin();
     if(name){same.hidden=false;same.textContent=`還是「${name}」，直接開始`}else same.hidden=true;
     dlg.classList.add('on');setTimeout(()=>inp.focus(),50)}
   function go(v){v=clean(v);if(!v){inp.focus();inp.placeholder='請先輸入姓名';return}
+    /* 付費確認：每一局都要櫃台工作人員輸入密碼才開始 */
+    if(needPin()&&pinIn.value!==String(window.STAFF_PIN).trim()){pinIn.value='';pinIn.placeholder=pinIn.dataset.tried?'密碼錯誤，請洽櫃台':'請工作人員輸入密碼';pinIn.dataset.tried=1;pinIn.focus();return}delete pinIn.dataset.tried;
     name=v;try{localStorage.setItem('fairgame-player',v)}catch(e){}dlg.classList.remove('on');
     const p=pend;pend=null;if(!p)return;okFor[p.g]=true;toast(`${v}，加油！`);p.cb()}
   $('#nameGo').onclick=()=>go(inp.value);same.onclick=()=>go(name);
   $('#nameCancel').onclick=()=>{dlg.classList.remove('on');pend=null};
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(inp.value)}e.stopPropagation()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(needPin()&&!pinIn.value)pinIn.focus();else go(inp.value)}e.stopPropagation()});
+  pinIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(inp.value)}e.stopPropagation()});
   /* 送不出去的成績先排隊，連上就補送 */
   let queue=[];try{queue=JSON.parse(localStorage.getItem('fairgame-pending')||'[]')}catch(e){}
   const saveQ=()=>{try{localStorage.setItem('fairgame-pending',JSON.stringify(queue))}catch(e){}};
@@ -1660,7 +1734,14 @@ const Player=(()=>{
   function done(g,score){if(!okFor[g])return;okFor[g]=false;if(!name)return;
     const top=Math.max(1,topOf(g)),pts=Math.max(0,Math.round(score/top*100));
     const r={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,game:g,score:Math.round(score),pts,t:Date.now()};
-    queue.push(r);saveQ();toast(`${name} +${pts} 點，已記入排行榜`,4200);flush()}
+    queue.push(r);saveQ();toast(`${name} +${pts} 點，已記入排行榜`,4200);flush();
+    /* 這局結束：2.5 秒後跳出結束畫面，要再玩得先到櫃台付費 */
+    const t1=g==='claw'?S.ct1:g==='marble'?S.yt1:S.zt1,t2=g==='claw'?S.ct2:g==='marble'?S.yt2:S.zt2,t3=g==='claw'?S.ct3:g==='marble'?S.yt3:S.zt3;
+    const tier=score>=t1?S.n1:score>=t2?S.n2:score>=t3?S.n3:S.n4;
+    setTimeout(()=>{$('#endName').textContent=name;$('#endGame').textContent=GNAME[g];$('#endScore').textContent=Math.round(score).toLocaleString()+' 分';$('#endTier').textContent=tier;
+      $('#endPay').hidden=!needPin();$('#endDlg').classList.add('on')},2500)}
+  $('#endHome').onclick=()=>{$('#endDlg').classList.remove('on');show('home')};
+  $('#endAgain').onclick=()=>{$('#endDlg').classList.remove('on');if(lastStart){show(lastStart.g);setTimeout(()=>lastStart.cb(),60)}};
   /* 現場狀態：這台平板現在誰在玩、玩哪台、目前幾分（有變才寫，最多 3 秒一次） */
   let lastLive='',liveBusy=false;
   setInterval(async()=>{if(!booth||liveBusy)return;
@@ -1759,7 +1840,12 @@ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>openSet(b.datas
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
 
-show(['marble','pusher','board'].includes(location.hash.slice(1))?location.hash.slice(1):'claw');
+/* 首頁：雪花、彩燈、卡片 */
+{const sn=$('#hSnow');for(let i=0;i<40;i++){const e=document.createElement('i');const s=2+Math.random()*5;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.5};animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*14}s`;sn.appendChild(e)}
+  const bg=$('#hBulbs');let h='';for(let i=0;i<=20;i++){const x=i*50,y=4+Math.abs(Math.sin(i*Math.PI/5))*24;h+=`<circle cx="${x}" cy="${y+6}" r="6" fill="${['#ff4a4a','#ffd25a','#4ad0ff','#6aff8a'][i%4]}"><animate attributeName="opacity" values="1;.35;1" dur="${1.2+(i%3)*.4}s" repeatCount="indefinite"/></circle>`}bg.innerHTML=h;
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{unlock&&unlock();show(b.dataset.go)});$('header h1').onclick=()=>show('home')}
+starters.home=()=>{};
+show(['claw','marble','pusher','board'].includes(location.hash.slice(1))?location.hash.slice(1):'home');
 }
 </script>
 </body>
