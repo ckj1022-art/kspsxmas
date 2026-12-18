@@ -47,6 +47,43 @@ header h1{cursor:pointer}
 #nameGo{background:var(--red);color:#fff}#nameCancel{background:#ffffff14;color:var(--ink)}
 #nameSame{display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;border:2px dashed var(--gold);background:#ffc83d22;color:var(--gold);font-weight:900;font-size:16px}
 #nameSame[hidden]{display:none}
+#home .hrule{position:relative;margin:10px auto 0;max-width:30em;display:flex;flex-direction:column;gap:2px;align-items:center;padding:10px 16px;border-radius:18px;background:#ffffff1f;color:#fff;font-weight:800;font-size:clamp(13px,min(3.6vw,2vh),18px);text-align:center}
+#home .hrule>b{color:#ffd25a;font-size:1.2em}#home .hrule span b{color:#ffd25a}
+.tr .big{margin-left:6px;padding:0 .5em;border-radius:999px;background:#ffd25a;color:#3a1c00;font-size:.62em;font-weight:900;vertical-align:middle}
+#endDlg p.endRd{color:#3a1c00;font-size:16px}#endDlg p.endRank{margin:8px 0 0;font-weight:900;color:#ffe08a;font-size:15px;line-height:1.45}#endDlg p.endRank[hidden]{display:none}
+#nameSug{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}#nameSug[hidden]{display:none}
+#nameSug button{padding:8px 12px;border-radius:999px;background:#ffd25a;color:#3a1c00;font-weight:900;font-size:16px}#nameSug small{font-weight:700;opacity:.7;font-size:12px}
+.endRd{margin:6px 0 0;padding:8px 12px;border-radius:14px;background:#ffd25a;color:#3a1c00;font-weight:900;font-size:17px}.endRd[hidden]{display:none}
+.hrd{background:#ffffff1a!important;color:#fff!important}
+.bdCtl .rdBtn{background:#ffd25a;color:#3a1c00;border-color:#ffd25a}
+#rdDlg{position:fixed;inset:0;z-index:60;background:#0a0410e6;display:none;align-items:stretch;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px 10px}
+#rdDlg.on{display:flex}
+.rdCard{position:relative;width:min(560px,100%);background:#2a1840;border-radius:22px;padding:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden;color:#fff}
+.rdTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.rdTop h3{margin:0;font-size:22px;color:#ffd25a}
+#rdClose{width:44px;height:44px;border-radius:50%;background:#ffffff1a;color:#fff;font-size:20px}
+#rdGate{text-align:center;padding:30px 10px}#rdGate[hidden],#rdBody[hidden]{display:none}#rdGate p{color:#fffb;margin:0 0 10px}
+#rdPin,#rdQ,.rdMerge input{width:100%;font:inherit;font-size:20px;font-weight:800;padding:12px 14px;border-radius:14px;background:#fff;color:#2a1840;border:0}
+#rdPin{text-align:center;letter-spacing:.2em}
+#rdPinGo{margin-top:12px;width:100%;padding:14px;border-radius:14px;background:#ff5c9a;color:#fff;font-weight:900;font-size:18px}
+#rdBody{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+#rdList,#rdDet{flex:1;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}#rdList[hidden],#rdDet[hidden]{display:none}
+.rdRow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;background:#ffffff12;color:#fff;font-size:17px}
+.rdRow .n{font-weight:900}.rdRow .p{opacity:.7;font-size:14px}.rdRow .l{font-weight:900;padding:4px 10px;border-radius:999px;background:#ffffff1a;font-size:14px}
+.rdRow.can .l{background:#ffd25a;color:#3a1c00}
+.rdEmpty{text-align:center;opacity:.7;padding:20px}
+.rdBack{align-self:flex-start;padding:8px 12px;border-radius:999px;background:#ffffff1a;color:#fff;font-weight:800}
+.rdName{font-size:28px;font-weight:900;text-align:center;color:#ffd25a;margin-top:4px}
+.rdNums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rdNum{background:#ffffff12;border-radius:16px;padding:10px 4px;text-align:center}
+.rdNum b{display:block;font-size:24px}.rdNum span{font-size:13px;opacity:.75}.rdNum.hi{background:#ffd25a;color:#3a1c00}
+.rdSub{text-align:center;margin:0;font-size:13px;opacity:.7}
+.rdGifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.rdGift{padding:14px 8px;border-radius:16px;background:#ff5c9a;color:#fff;display:flex;flex-direction:column;gap:2px;align-items:center}.rdGift b{font-size:18px}.rdGift span{font-size:13px;opacity:.85}
+.rdGift:disabled{background:#ffffff12;color:#fff6}.rdGift.arm,.rdUndo.arm{background:#ffd25a;color:#3a1c00}
+.rdHist,.rdMerge{background:#ffffff0d;border-radius:16px;padding:10px 12px}.rdHist h4,.rdMerge h4{margin:0 0 6px;font-size:14px;opacity:.8}
+.rdH{display:flex;gap:10px;align-items:center;font-size:14px;padding:4px 0}.rdH .tm{opacity:.6;min-width:3em}.rdUndo{margin-left:auto;padding:4px 10px;border-radius:999px;background:#ffffff1a;color:#fff;font-size:13px}
+.rdMs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rdMs button{padding:8px 12px;border-radius:999px;background:#ffd25a;color:#3a1c00;font-weight:800}
+#rdFlash{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;transition:.25s;background:#5fd3b4;color:#08281f;font-weight:900;padding:10px 18px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#rdFlash.on{opacity:1;transform:translate(-50%,0)}
 .pinRow{display:block;margin-top:12px;font-size:14px;color:var(--mute);font-weight:700}.pinRow[hidden]{display:none}
 .pinRow input{display:block;width:100%;margin-top:4px;font-size:20px;font-weight:900;text-align:center;padding:8px;border-radius:12px;border:2px dashed var(--gold);background:#fff8e6;color:#3d2558;letter-spacing:.2em}
 #endDlg{position:fixed;inset:0;z-index:48;background:#0a0410d9;display:none;align-items:center;justify-content:center;padding:16px}#endDlg.on{display:flex}
@@ -119,8 +156,9 @@ header h1{cursor:pointer}
       <svg class="ic" viewBox="0 0 120 120"><rect x="12" y="12" width="96" height="96" rx="14" fill="#fff3e6"/><rect x="20" y="40" width="80" height="44" rx="6" fill="#9a7ae0"/><rect x="20" y="40" width="80" height="12" fill="#ff8fb8"/><ellipse cx="32" cy="64" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="50" cy="70" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="68" cy="62" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="86" cy="70" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="40" cy="78" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="60" cy="80" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><ellipse cx="80" cy="82" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/><rect x="54" y="18" width="12" height="18" rx="3" fill="#bfe6ff"/><ellipse cx="60" cy="96" rx="9" ry="5" fill="#ffc23a" stroke="#c88a10" stroke-width="1.5"/></svg>
       <div><h3>推幣機</h3><p>投下金幣、推下平台，<br>1 分鐘挑戰高分！</p><span class="go">開始玩</span></div></button>
   </div>
-  <div class="hboard"><button data-go="board">看排行榜</button></div>
-  <div class="hfoot">玩之前會請你輸入姓名，分數會記到排行榜</div>
+  <div class="hboard"><button data-go="board">看排行榜</button><button id="hRedeem" class="hrd">櫃台兌換</button></div>
+  <div class="hrule"><b>一局 20 元</b><span>玩 3 局換小禮物・4 局換中禮物・5 局換大禮物</span><span>各遊戲累計分數<b>前 3 名</b>，另得大獎！</span></div>
+  <div class="hfoot">玩之前會請你輸入姓名，分數和局數都會記下來</div>
 </div>
 </section>
 <style>
@@ -322,17 +360,24 @@ header h1{cursor:pointer}
 </style>
 <div class="bd">
   <div class="bdTop"><h2 class="bdTitle">園遊會遊戲王</h2><span class="bdKind" id="bdKind">三台排行榜</span>
-    <div class="bdCtl"><button data-k="tri" class="on">三台排行</button><button data-k="total">總榜</button><button data-k="claw">夾娃娃</button><button data-k="marble">打彈珠</button><button data-k="pusher">推幣機</button><button id="bdAuto" class="on">自動輪播</button><button id="bdFull">全螢幕</button><button id="bdClear">清除排行榜</button></div></div>
+    <div class="bdCtl"><button data-k="tri" class="on">三台排行</button><button data-k="total">總榜</button><button data-k="claw">夾娃娃</button><button data-k="marble">打彈珠</button><button data-k="pusher">推幣機</button><button id="bdAuto" class="on">自動輪播</button><button id="bdFull">全螢幕</button><button id="bdRedeem" class="rdBtn">櫃台兌換</button><button id="bdClear">清除排行榜</button></div></div>
   <div class="bdMain" id="bdMain"></div>
   <div class="bdLive" id="bdLive"></div>
   <div class="bdFoot" id="bdFoot"></div>
-  <div class="bdNote" id="bdNote">總榜點數：每一局換算成點數再累加（該遊戲的大獎門檻＝100 點），三台遊戲公平比較。</div>
+  <div class="bdNote" id="bdNote">各遊戲依累計分數排名，前 3 名得大獎。</div>
 </div>
 </section>
 </main>
+<div id="rdDlg" role="dialog" aria-modal="true" aria-labelledby="rdH"><div class="rdCard">
+  <div class="rdTop"><h3 id="rdH">櫃台兌換</h3><button id="rdClose" aria-label="關閉">✕</button></div>
+  <div id="rdGate"><p>請輸入工作人員密碼</p><input id="rdPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="工作人員密碼"><button id="rdPinGo">打開兌換頁</button></div>
+  <div id="rdBody" hidden><input id="rdQ" autocomplete="off" placeholder="搜尋名字，例如 王小明"><div id="rdList"></div><div id="rdDet" hidden></div></div>
+  <div id="rdFlash"></div>
+</div></div>
 <div id="nameDlg" role="dialog" aria-modal="true" aria-labelledby="nameH"><div class="card">
-  <h3 id="nameH">輸入玩家姓名</h3><p>分數會累積到排行榜，可以加班級，例如「三甲 王小明」</p>
-  <input id="nameIn" maxlength="12" autocomplete="off" placeholder="姓名">
+  <h3 id="nameH">輸入玩家姓名</h3><p>請寫「班級＋姓名」，例如「三甲 王小明」；外賓寫「來賓 王小明」。<br>每次都用同一個名字，局數才會累積換禮物</p>
+  <input id="nameIn" maxlength="12" autocomplete="off" placeholder="班級 姓名">
+  <div id="nameSug" hidden></div>
   <label id="pinRow" class="pinRow">付費後由櫃台輸入 <input id="staffPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="工作人員密碼"></label>
   <button id="nameSame" hidden></button>
   <div class="row2"><button id="nameCancel">取消</button><button id="nameGo">開始玩</button></div>
@@ -341,7 +386,7 @@ header h1{cursor:pointer}
 <div id="endDlg" role="dialog" aria-modal="true" aria-labelledby="endH"><div class="card">
   <h3 id="endH">時間到！</h3>
   <p class="endWho"><b id="endName"></b>　<span id="endGame"></span></p>
-  <div class="endScore" id="endScore"></div><div class="endTier" id="endTier"></div>
+  <div class="endScore" id="endScore"></div><div class="endTier" id="endTier"></div><p class="endRd" id="endRd" hidden></p><p class="endRank" id="endRank" hidden></p>
   <p class="endPay" id="endPay">想再玩一局，請到<b>櫃台付費</b>，<br>由工作人員輸入密碼開始。</p>
   <div class="row2"><button id="endHome">回首頁</button><button id="endAgain">再玩一局</button></div>
 </div></div>
@@ -395,6 +440,12 @@ if(!window.FIREBASE_CONFIG)window.FIREBASE_CONFIG = {
 window.ADMIN_PIN = '1225';
 /* 每一局開始前，櫃台工作人員要輸入的密碼（收費確認）。不需要就改成 '' */
 window.STAFF_PIN = '8888';
+/* 櫃台兌換：玩滿幾局可以換什麼（可自行修改；櫃台用 STAFF_PIN 打開兌換頁） */
+window.REDEEM = [
+  {n:3, gift:'小禮物'},
+  {n:4, gift:'中禮物'},
+  {n:5, gift:'大禮物'}
+];
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
@@ -407,7 +458,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 
 /* ---------- 設定 ---------- */
 const DEF={grip:90,grip2:70,pity:4,time:15,stock:12,csecs:60,ct1:300,ct2:200,ct3:100,
-  balls:10,tilt:.6,bounce:.5,t1:2600,n1:'大獎',t2:1800,n2:'中獎',t3:1200,n3:'小獎',n4:'參加獎',pballs:3,bumpK:9,flipK:1,pt1:60000,pt2:30000,pt3:12000,secs:60,xt1:140000,xt2:100000,xt3:70000,yt1:60000,yt2:45000,yt3:35000};
+  balls:10,tilt:.6,bounce:.5,t1:2600,n1:'超神',t2:1800,n2:'太強了',t3:1200,n3:'好棒',n4:'加油',pballs:3,bumpK:9,flipK:1,pt1:60000,pt2:30000,pt3:12000,secs:60,xt1:140000,xt2:100000,xt3:70000,yt1:60000,yt2:45000,yt3:35000};
 let S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('fairgame-set')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('fairgame-set',JSON.stringify(S))}catch(e){}};
@@ -416,6 +467,7 @@ if((S.yt1===142000&&S.yt2===130000&&S.yt3===115000)||(S.yt1===80000&&S.yt2===700
 /* 舊版（10 顆彈珠計分）的門檻太低，換成限時三分鐘的門檻 */
 if(S.t1<1000&&S.secs>0){S.t1=DEF.t1;S.t2=DEF.t2;S.t3=DEF.t3;save()}
 /* 改成一局 1 分鐘：還是三分鐘舊預設的就換成新的秒數與門檻（自己調過的不動） */
+if(S.n1==='大獎'&&S.n2==='中獎'&&S.n3==='小獎'){S.n1=DEF.n1;S.n2=DEF.n2;S.n3=DEF.n3;S.n4=DEF.n4;save()}   /* 改成玩局數換禮物：每局只給稱讚 */
 if(!S.oneMin){if(S.time===30)S.time=DEF.time;if(S.csecs===180){S.csecs=60;if(S.ct1===600&&S.ct2===300&&S.ct3===100){S.ct1=DEF.ct1;S.ct2=DEF.ct2;S.ct3=DEF.ct3}}
   if(S.secs===180){S.secs=60;if(S.yt1===170000&&S.yt2===140000&&S.yt3===110000){S.yt1=DEF.yt1;S.yt2=DEF.yt2;S.yt3=DEF.yt3}}S.oneMin=1;save()}
 /* 夾娃娃機調台參數 */
@@ -1841,7 +1893,8 @@ function firebaseStore(cfg){const FV='10.12.2';return (async()=>{
       addPlay:r=>root.child('plays/'+r.id).set(r),
       setBooth:(n,st)=>root.child('booths/'+n).set(st),
       onPlays:(cb,err)=>list('plays',cb,err),onBooths:cb=>list('booths',cb),
-      clear:()=>Promise.all([root.child('plays').remove(),root.child('booths').remove()])}})()}
+      addRedeem:r=>root.child('redeems/'+r.id).set(r),delRedeem:id=>root.child('redeems/'+id).remove(),onRedeems:cb=>list('redeems',cb),
+      clear:()=>Promise.all([root.child('plays').remove(),root.child('booths').remove(),root.child('redeems').remove()])}})()}
 function claudeStore(){return (async()=>{for(let i=0;i<60&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
     if(!(window.claude&&window.claude.use))return null;let db=null;try{db=await window.claude.use('db')}catch(e){}if(!db)return null;
     const list=(name,cb,err)=>db.collection(name).onSnapshot(s=>cb(s.docs.map(d=>Object.assign({id:d.id},d.data())),s.metadata.fromCache),err||(()=>{}));
@@ -1849,24 +1902,57 @@ function claudeStore(){return (async()=>{for(let i=0;i<60&&!(window.claude&&wind
       addPlay:r=>db.collection('plays').doc(r.id).set(r),
       setBooth:(n,st)=>db.collection('booths').doc(n).set(st),
       onPlays:(cb,err)=>list('plays',cb,err),onBooths:cb=>list('booths',cb),
-      clear:async()=>{const s=await db.collection('plays').get();for(const d of s.docs)await db.collection('plays').doc(d.id).delete()}}})()}
+      addRedeem:r=>db.collection('redeems').doc(r.id).set(r),delRedeem:id=>db.collection('redeems').doc(id).delete(),onRedeems:cb=>list('redeems',cb),
+      clear:async()=>{for(const c of ['plays','redeems']){const s=await db.collection(c).get();for(const d of s.docs)await db.collection(c).doc(d.id).delete()}}}})()}
 function getDb(){if(DBP)return DBP;const cfg=window.FIREBASE_CONFIG;
   DBP=(cfg&&cfg.apiKey&&cfg.databaseURL?firebaseStore(cfg):claudeStore()).catch(e=>{console.warn('排行榜資料庫連線失敗',e);return null});return DBP}
+/* ---- 玩家名冊：算每個人玩了幾局、換過幾局；合併打錯的名字 ---- */
+const RD=()=>(window.REDEEM&&window.REDEEM.length?window.REDEEM:[{n:3,gift:'小禮物'},{n:4,gift:'中禮物'},{n:5,gift:'大禮物'}]).slice().sort((a,b)=>a.n-b.n);
+const Names=(()=>{let plays=[],reds=[],alias={},started=false,ready=false;const subs=new Set();
+  const canon=n=>{let k=n,i=0;while(alias[k]&&i++<8)k=alias[k];return k};
+  function rebuild(){alias={};reds.filter(r=>r.kind==='merge'&&r.from&&r.to).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(r=>{if(canon(r.to)!==r.from)alias[r.from]=r.to});subs.forEach(f=>{try{f()}catch(e){}})}
+  function start(){if(started)return;started=true;getDb().then(db=>{if(!db)return;
+    db.onPlays(l=>{plays=l.filter(p=>typeof p.name==='string'&&p.name&&GNAME[p.game]);ready=true;rebuild()});
+    if(db.onRedeems)db.onRedeems(l=>{reds=l;rebuild()})})}
+  /* 每個人：玩過幾局、換掉幾局、還能換幾局 */
+  function table(){const m=new Map();const get=n=>{let e=m.get(n);if(!e){e={name:n,plays:0,used:0,t:0,games:{claw:0,marble:0,pusher:0},hist:[]};m.set(n,e)}return e};
+    plays.forEach(p=>{const e=get(canon(p.name));e.plays++;e.games[p.game]++;e.t=Math.max(e.t,p.t||0);e.hist.push({t:p.t,txt:`${GNAME[p.game]} ${Math.round(p.score||0).toLocaleString()} 分`})});
+    reds.forEach(r=>{if(r.kind!=='redeem')return;const e=get(canon(r.name));e.used+=r.rounds||0;e.t=Math.max(e.t,r.t||0);e.hist.push({t:r.t,txt:`兌換 ${r.gift}（扣 ${r.rounds} 局）`,rid:r.id})});
+    m.forEach(e=>{e.left=Math.max(0,e.plays-e.used);e.hist.sort((a,b)=>(b.t||0)-(a.t||0))});return m}
+  function stat(n){return table().get(canon(n))||{name:canon(n),plays:0,used:0,left:0,hist:[],games:{}}}
+  function list(){return [...table().values()].sort((a,b)=>b.t-a.t)}
+  function suggest(q,k=6){q=(q||'').replace(/\s+/g,'');const L=list();if(!q)return L.slice(0,k).map(e=>e.name);
+    return L.filter(e=>e.name.replace(/\s+/g,'').includes(q)).slice(0,k).map(e=>e.name)}
+  /* 兌換進度一句話 */
+  function progress(left){const R=RD(),nx=R.find(r=>r.n>left),can=R.filter(r=>r.n<=left).pop();
+    if(can&&nx)return `可以換「${can.gift}」，或再玩 ${nx.n-left} 局換「${nx.gift}」`;
+    if(can)return `可以換「${can.gift}」了！`;return nx?`再玩 ${nx.n-left} 局就能換「${nx.gift}」`:''}
+  return {start,canon,stat,list,suggest,progress,hasPlay:id=>plays.some(p=>p.id===id),
+    /* 這個人在某台遊戲的累計分數排第幾（add＝還沒同步上去的這一局） */
+    rankOf(g,n,add){const m=new Map();plays.forEach(p=>{if(p.game!==g)return;const k=canon(p.name);m.set(k,(m.get(k)||0)+(p.score||0))});const me=canon(n);m.set(me,(m.get(me)||0)+(add||0));
+      const L=[...m.entries()].sort((a,b)=>b[1]-a[1]);const r=L.findIndex(e=>e[0]===me)+1;return r?{r,v:m.get(me),third:(L[2]||L[L.length-1])[1]}:null},on:f=>subs.add(f),get ready(){return ready}}})();
 const Player=(()=>{
   let name='';try{name=localStorage.getItem('fairgame-player')||''}catch(e){}
   /* 每台平板自動給一個代號（不用老師設定），只用來顯示「現在誰在玩」 */
   let booth='';try{booth=localStorage.getItem('fairgame-dev')||'';if(!booth){booth='d'+Math.random().toString(36).slice(2,10);localStorage.setItem('fairgame-dev',booth)}}catch(e){booth='d'+Math.random().toString(36).slice(2,10)}
-  const okFor={},dlg=$('#nameDlg'),inp=$('#nameIn'),same=$('#nameSame'),toastEl=$('#playerToast');let pend=null;
+  const okFor={},dlg=$('#nameDlg'),inp=$('#nameIn'),same=$('#nameSame'),toastEl=$('#playerToast'),sug=$('#nameSug');let pend=null;
+  Names.start();
+  /* 打字時列出玩過的名字，點一下就填好，避免同一個人打成兩種寫法 */
+  function showSug(){const q=inp.value.trim();sug.replaceChildren();if(!q){sug.hidden=true;return}
+    const L=Names.suggest(q).filter(n=>n!==q.replace(/\s+/g,' '));sug.hidden=!L.length;
+    L.forEach(n=>{const s=Names.stat(n),b=document.createElement('button');b.type='button';b.append(document.createTextNode(n));const i=document.createElement('small');i.textContent=` 玩過 ${s.plays} 局`;b.append(i);
+      b.onclick=()=>{inp.value=n;sug.hidden=true;if(needPin())pinIn.focus()};sug.append(b)})}
+  inp.addEventListener('input',showSug);Names.on(()=>{if(dlg.classList.contains('on'))showSug()});
   const clean=v=>v.replace(/\s+/g,' ').trim().slice(0,12);
   function toast(t,ms=2600){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('on'),ms)}
   const pinIn=$('#staffPin'),needPin=()=>!!String(window.STAFF_PIN||'').trim();let lastStart=null;
   function open(g,cb){pend={g,cb};lastStart={g,cb};$('#nameH').textContent=GNAME[g]+'：誰要玩？';inp.value='';pinIn.value='';pinIn.placeholder='工作人員密碼';$('#pinRow').hidden=!needPin();
     if(name){same.hidden=false;same.textContent=`還是「${name}」，直接開始`}else same.hidden=true;
-    dlg.classList.add('on');setTimeout(()=>inp.focus(),50)}
+    sug.hidden=true;dlg.classList.add('on');setTimeout(()=>inp.focus(),50)}
   function go(v){v=clean(v);if(!v){inp.focus();inp.placeholder='請先輸入姓名';return}
     /* 付費確認：每一局都要櫃台工作人員輸入密碼才開始 */
     if(needPin()&&pinIn.value!==String(window.STAFF_PIN).trim()){pinIn.value='';pinIn.placeholder=pinIn.dataset.tried?'密碼錯誤，請洽櫃台':'請工作人員輸入密碼';pinIn.dataset.tried=1;pinIn.focus();return}delete pinIn.dataset.tried;
-    name=v;try{localStorage.setItem('fairgame-player',v)}catch(e){}dlg.classList.remove('on');
+    v=Names.canon(v);name=v;try{localStorage.setItem('fairgame-player',v)}catch(e){}dlg.classList.remove('on');
     const p=pend;pend=null;if(!p)return;okFor[p.g]=true;toast(`${v}，加油！`);p.cb()}
   $('#nameGo').onclick=()=>go(inp.value);same.onclick=()=>go(name);
   $('#nameCancel').onclick=()=>{dlg.classList.remove('on');pend=null};
@@ -1887,7 +1973,9 @@ const Player=(()=>{
     /* 這局結束：2.5 秒後跳出結束畫面，要再玩得先到櫃台付費 */
     const t1=g==='claw'?S.ct1:g==='marble'?S.yt1:S.zt1,t2=g==='claw'?S.ct2:g==='marble'?S.yt2:S.zt2,t3=g==='claw'?S.ct3:g==='marble'?S.yt3:S.zt3;
     const tier=score>=t1?S.n1:score>=t2?S.n2:score>=t3?S.n3:S.n4;
-    setTimeout(()=>{$('#endName').textContent=name;$('#endGame').textContent=GNAME[g];$('#endScore').textContent=Math.round(score).toLocaleString()+' 分';$('#endTier').textContent=tier;
+    setTimeout(()=>{$('#endName').textContent=name;$('#endGame').textContent=GNAME[g];$('#endScore').textContent=Math.round(score).toLocaleString()+' 分';const st=Names.stat(name),extra=Names.hasPlay(r.id)?0:1,n=st.plays+extra,left=st.left+extra;
+      $('#endTier').textContent=`累計 ${n} 局`;$('#endRd').textContent=Names.progress(left);$('#endRd').hidden=!$('#endRd').textContent;
+      const rk=Names.rankOf(g,name,extra?Math.round(score):0);$('#endRank').textContent=rk?`${GNAME[g]}累計 ${rk.v.toLocaleString()} 分，目前第 ${rk.r} 名${rk.r<=3?'，保持住就有大獎！':`，前 3 名有大獎（第 3 名 ${rk.third.toLocaleString()} 分）`}`:'';$('#endRank').hidden=!rk;
       $('#endPay').hidden=!needPin();$('#endDlg').classList.add('on')},2500)}
   $('#endHome').onclick=()=>{$('#endDlg').classList.remove('on');show('home')};
   $('#endAgain').onclick=()=>{$('#endDlg').classList.remove('on');if(lastStart){show(lastStart.g);setTimeout(()=>lastStart.cb(),60)}};
@@ -1900,12 +1988,13 @@ const Player=(()=>{
   return {ok(g,cb){if(window.__noName||okFor[g])return true;open(g,cb);return false},done,get name(){return name},get pending(){return queue.length}};
 })();
 
+window.__player=Player;
 function initBoard(){
   const main=$('#bdMain'),foot=$('#bdFoot'),kindEl=$('#bdKind'),btns=[...document.querySelectorAll('#board .bdCtl [data-k]')];
   const KN={tri:'三台排行榜',total:'總榜',claw:'夾娃娃機',marble:'打彈珠',pusher:'推幣機'},ORDER=['tri','total'];
   let kind='tri',auto=true,plays=[],state='loading',lastTop={},rotT=null;
   const fmtN=n=>Math.round(n).toLocaleString();
-  function rank(k){const m=new Map();for(const p of plays){if(k!=='total'&&p.game!==k)continue;const key=p.name;const e=m.get(key)||{name:p.name,v:0,n:0,t:0};
+  function rank(k){const m=new Map();for(const p of plays){if(k!=='total'&&p.game!==k)continue;const key=Names.canon(p.name);const e=m.get(key)||{name:key,v:0,n:0,t:0};
       e.v+=k==='total'?(p.pts||0):(p.score||0);e.n++;e.t=Math.max(e.t,p.t||0);m.set(key,e)}
     return [...m.values()].sort((a,b)=>b.v-a.v||a.t-b.t)}
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -1914,13 +2003,13 @@ function initBoard(){
     if(kind==='tri'){main.classList.add('tri');
       /* 橫式大螢幕：三台遊戲各一欄，前三名大卡＋第 4～10 名 */
       [['claw','夾娃娃機','#ff7fb0'],['marble','打彈珠','#b38cff'],['pusher','推幣機','#5fd3b4']].forEach(([g,nm,col])=>{const L=rank(g),c=el('div','tcol');c.style.setProperty('--c',col);
-        const h=el('div','th');h.append(el('span',null,nm),el('small',null,`${plays.filter(p=>p.game===g).length} 局`));c.append(h);
+        const h=el('div','th');h.append(el('span',null,nm),el('small',null,`前 3 名得大獎・共 ${plays.filter(p=>p.game===g).length} 局`));c.append(h);
         if(!L.length)c.append(el('div','tnone','還沒有人上榜'));
         L.slice(0,10).forEach((e,i)=>{const r=el('div','tr'+(i<3?' top t'+(i+1):''));r.append(el('span','rk',i<3?['冠軍','亞軍','季軍'][i]:String(i+1)),el('span','n',e.name),el('span','v',fmtN(e.v)));
           if(lastTop[g+'|'+e.name]!==undefined&&lastTop[g+'|'+e.name]!==e.v)r.classList.add('flash');lastTop[g+'|'+e.name]=e.v;c.append(r)});
         main.append(c)});
       foot.replaceChildren();const recent=[...plays].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,4);
-      if(recent.length){foot.append(el('b',null,'最新：'));recent.forEach((p,i)=>{if(i)foot.append(el('span',null,'・'));foot.append(el('span',null,`${p.name} ${GNAME[p.game]||''} ${fmtN(p.score)} 分`))})}
+      if(recent.length){foot.append(el('b',null,'最新：'));recent.forEach((p,i)=>{if(i)foot.append(el('span',null,'・'));foot.append(el('span',null,`${Names.canon(p.name)} ${GNAME[p.game]||''} ${fmtN(p.score)} 分`))})}
       foot.append(el('span',null,`　共 ${plays.length} 局`));return}
     main.classList.remove('tri');
     const list=rank(kind),unit=kind==='total'?' 點':' 分';
@@ -1933,7 +2022,7 @@ function initBoard(){
     list.forEach(e=>lastTop[kind+'|'+e.name]=e.v);
     main.append(pod,lst);
     const recent=[...plays].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,4);foot.replaceChildren();
-    if(recent.length){foot.append(el('b',null,'最新：'));recent.forEach((p,i)=>{if(i)foot.append(el('span',null,'・'));foot.append(el('span',null,`${p.name} ${GNAME[p.game]||''} ${fmtN(p.score)} 分（+${p.pts} 點）`))})}
+    if(recent.length){foot.append(el('b',null,'最新：'));recent.forEach((p,i)=>{if(i)foot.append(el('span',null,'・'));foot.append(el('span',null,`${Names.canon(p.name)} ${GNAME[p.game]||''} ${fmtN(p.score)} 分（+${p.pts} 點）`))})}
     foot.append(el('span',null,`　共 ${plays.length} 局`))}
   btns.forEach(b=>b.onclick=()=>{kind=b.dataset.k;render();restart()});
   function restart(){clearInterval(rotT);if(auto)rotT=setInterval(()=>{if(cur!=='board')return;kind=ORDER[(ORDER.indexOf(kind)+1)%ORDER.length];render()},12000)}
@@ -1956,15 +2045,58 @@ function initBoard(){
       c.append(el('span','no','▶'),el('span','who',b.name),what);liveEl.append(c)})}
   getDb().then(db=>{if(!db)return;db.onBooths(list=>{booths=list;renderLive()})});
   setInterval(renderLive,30000);
+  Names.start();Names.on(()=>{if(cur==='board')render()});
+  $('#bdRedeem').onclick=()=>Redeem.open();
   render();restart();
   const slowT=setTimeout(()=>{if(state==='loading'){state='slow';render()}},10000);
   getDb().then(db=>{if(!db){clearTimeout(slowT);state='nodb';render();return}
-    $('#bdNote').textContent=`總榜點數：每一局換算成點數再累加（該遊戲的大獎門檻＝100 點）。資料存在：${db.kind}`;
+    $('#bdNote').textContent=`各遊戲依累計分數排名，前 3 名得大獎（活動結束時以此畫面為準）。一局 20 元，玩 3 局換小禮物、4 局中禮物、5 局大禮物。`;
     db.onPlays((list,fromCache)=>{plays=list.filter(p=>typeof p.name==='string'&&p.name&&GNAME[p.game]);
       if(!fromCache){state='ok';clearTimeout(slowT)}else if(state==='loading'&&plays.length)state='ok';render()},
       err=>{clearTimeout(slowT);state='nodb';render()})});
 }
 starters.board=()=>{if(!starters.board.done){starters.board.done=1;initBoard()}};
+
+/* ---------- 櫃台兌換：查名字 → 看玩了幾局 → 按鈕換禮物（扣局數） ---------- */
+const Redeem=(()=>{const D=$('#rdDlg'),pin=$('#rdPin'),gate=$('#rdGate'),body=$('#rdBody'),q=$('#rdQ'),lst=$('#rdList'),det=$('#rdDet');let ok=false,sel=null;
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  const pinOk=v=>v&&(v===String(window.STAFF_PIN||'')||v===String(window.ADMIN_PIN||'1225'));
+  function open(){Names.start();D.classList.add('on');if(ok){gate.hidden=true;body.hidden=false;draw();setTimeout(()=>q.focus(),50)}else{gate.hidden=false;body.hidden=true;pin.value='';setTimeout(()=>pin.focus(),50)}}
+  function unlock(){if(!pinOk(pin.value)){pin.value='';pin.placeholder='密碼錯誤';return}ok=true;open()}
+  $('#rdPinGo').onclick=unlock;pin.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')unlock()});
+  $('#rdClose').onclick=()=>{D.classList.remove('on');sel=null};
+  q.addEventListener('input',()=>{sel=null;draw()});q.addEventListener('keydown',e=>e.stopPropagation());
+  async function save(r){const db=await getDb();if(!db||!db.addRedeem){flash('連不到資料庫，請檢查網路');return false}try{await db.addRedeem(r);return true}catch(e){flash('存檔失敗，請再試一次');return false}}
+  /* 按一次變成「再按一次確認」，3 秒內再按才執行，避免誤觸 */
+  function arm(btn,fn){btn.onclick=()=>{if(btn.dataset.arm){delete btn.dataset.arm;fn();return}btn.dataset.arm=1;const old=[...btn.childNodes];btn.replaceChildren(el('b',null,'再按一次確認'));btn.classList.add('arm');setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.replaceChildren(...old);btn.classList.remove('arm')}},3000)}}
+  function draw(){if(!D.classList.contains('on')||!ok)return;
+    const s=q.value.replace(/\s+/g,''),L=Names.list().filter(e=>!s||e.name.replace(/\s+/g,'').includes(s));
+    lst.replaceChildren();det.replaceChildren();lst.hidden=!!sel;det.hidden=!sel;
+    if(sel){const e=Names.stat(sel);
+      det.append(el('button','rdBack','‹ 回名單'));det.firstChild.onclick=()=>{sel=null;draw()};
+      det.append(el('div','rdName',e.name));
+      const nums=el('div','rdNums');[['已玩',e.plays],['已兌換',e.used],['可兌換',e.left]].forEach(([k,v],i)=>{const c=el('div','rdNum'+(i===2?' hi':''));c.append(el('b',null,v+' 局'),el('span',null,k));nums.append(c)});det.append(nums);
+      const g=e.games||{};det.append(el('p','rdSub',`夾娃娃 ${g.claw||0}・打彈珠 ${g.marble||0}・推幣機 ${g.pusher||0}`));
+      const bx=el('div','rdGifts');RD().forEach(r=>{const bt=el('button','rdGift');bt.append(el('b',null,r.gift),el('span',null,`扣 ${r.n} 局`));bt.disabled=e.left<r.n;
+        arm(bt,async()=>{bt.disabled=true;
+          if(await save({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:'redeem',name:e.name,rounds:r.n,gift:r.gift,t:Date.now()}))flash(`已兌換「${r.gift}」，請發禮物`)});bx.append(bt)});det.append(bx);
+      const h=el('div','rdHist');h.append(el('h4',null,'紀錄'));e.hist.slice(0,30).forEach(x=>{const row=el('div','rdH');const d=new Date(x.t||0);
+        row.append(el('span','tm',`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`),el('span',null,x.txt));
+        if(x.rid){const u=el('button','rdUndo','取消');arm(u,async()=>{const db=await getDb();try{await db.delRedeem(x.rid);flash('已取消，局數還給他')}catch(err){}});row.append(u)}h.append(row)});det.append(h);
+      /* 合併：同一個人打了兩種名字 */
+      const mg=el('div','rdMerge');mg.append(el('h4',null,'名字打錯了？合併到另一個名字'));const mi=el('input');mi.placeholder='輸入正確的名字';mi.addEventListener('keydown',ev=>ev.stopPropagation());
+      const ms=el('div','rdMs');mi.oninput=()=>{ms.replaceChildren();Names.suggest(mi.value,5).filter(n=>n!==e.name).forEach(n=>{const bt=el('button',null,n);
+        arm(bt,async()=>{
+          if(await save({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:'merge',from:e.name,to:n,t:Date.now()})){sel=n;flash('已合併');draw()}});ms.append(bt)})};
+      mg.append(mi,ms);det.append(mg);return}
+    if(!L.length){lst.append(el('p','rdEmpty',Names.ready?(s?'找不到這個名字':'還沒有人玩'):'讀取中…'));return}
+    L.slice(0,60).forEach(e=>{const r=el('button','rdRow'+(e.left>=RD()[0].n?' can':''));r.append(el('span','n',e.name),el('span','p',`玩 ${e.plays}`),el('span','l',`可換 ${e.left}`));r.onclick=()=>{sel=e.name;draw()};lst.append(r)})}
+  function flash(t){const f=$('#rdFlash');f.textContent=t;f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),1800)}
+  /* 別的平板一直有新成績進來：工作人員正在按確認或打字時先不重畫，等一下再畫 */
+  let later=null;function soft(){const busy=D.querySelector('[data-arm]')||(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.rdMerge'));
+    if(busy){clearTimeout(later);later=setTimeout(soft,1500);return}draw()}
+  Names.on(soft);
+  return {open}})();
 
 /* ---------- 設定視窗 ---------- */
 const dlg=$('#dlg'),body=$('#dBody'),btns=$('#dBtns');
@@ -1993,6 +2125,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
 {const sn=$('#hSnow');for(let i=0;i<40;i++){const e=document.createElement('i');const s=2+Math.random()*5;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.5};animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*14}s`;sn.appendChild(e)}
   const bg=$('#hBulbs');let h='';for(let i=0;i<=20;i++){const x=i*50,y=4+Math.abs(Math.sin(i*Math.PI/5))*24;h+=`<circle cx="${x}" cy="${y+6}" r="6" fill="${['#ff4a4a','#ffd25a','#4ad0ff','#6aff8a'][i%4]}"><animate attributeName="opacity" values="1;.35;1" dur="${1.2+(i%3)*.4}s" repeatCount="indefinite"/></circle>`}bg.innerHTML=h;
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{unlock&&unlock();show(b.dataset.go)});$('header h1').onclick=()=>show('home')}
+document.getElementById('hRedeem').onclick=()=>Redeem.open();
 starters.home=()=>{};
 show(['claw','marble','pusher','board'].includes(location.hash.slice(1))?location.hash.slice(1):'home');
 }
